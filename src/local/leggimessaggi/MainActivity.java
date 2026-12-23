@@ -104,7 +104,7 @@ public class MainActivity extends Activity {
             View content = findViewById(body);
             boolean open = content.getVisibility() != View.VISIBLE;
             content.setVisibility(open ? View.VISIBLE : View.GONE);
-            ((TextView) findViewById(arrow)).setText(open ? "▴" : "▾");
+            findViewById(arrow).setRotation(open ? 180 : 0);
             summaries();
         });
     }

@@ -9,6 +9,7 @@
   <string name="read_all">Leggi tutti i nuovi</string>
   <string name="app_name">DeDroid Auto</string>
   <string name="tagline">I tuoi messaggi letti ad alta voce in Android Auto</string>
+  <string name="degoogled">Per telefoni Android degoogled: /e/OS, microG e simili. Non serve Google Assistant.</string>
   <string name="access">Accesso alle notifiche</string>
   <string name="access_on">● Attivo</string>
   <string name="access_off">● Non attivo: l’app non vede i messaggi</string>

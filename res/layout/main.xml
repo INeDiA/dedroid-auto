@@ -1,7 +1,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:layout_marginStart="4dp" android:text="@string/app_name" android:textSize="32sp" android:textColor="@color/text"/>
-    <TextView style="@style/Body" android:layout_marginStart="4dp" android:layout_marginBottom="12dp" android:text="@string/tagline"/>
+    <TextView style="@style/Body" android:layout_marginStart="4dp" android:text="@string/tagline"/>
+    <TextView style="@style/Body" android:layout_marginStart="4dp" android:layout_marginBottom="12dp" android:text="@string/degoogled" android:textColor="@color/text" android:textStyle="bold"/>
 
     <LinearLayout android:id="@+id/voiceWarning" style="@style/Card" android:visibility="gone">
       <TextView android:id="@+id/warningTitle" style="@style/Heading" android:textColor="@color/warn"/>
@@ -21,7 +22,7 @@
           <TextView style="@style/Heading" android:text="@string/voice"/>
           <TextView android:id="@+id/voiceSummary" style="@style/Body"/>
         </LinearLayout>
-        <TextView android:id="@+id/voiceArrow" style="@style/Arrow"/>
+        <ImageView android:id="@+id/voiceArrow" style="@style/Arrow"/>
       </LinearLayout>
       <LinearLayout android:id="@+id/voiceBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="12dp" android:visibility="gone">
       <TextView style="@style/Body" android:text="@string/engine"/>
@@ -46,7 +47,7 @@
           <TextView style="@style/Heading" android:text="@string/reading"/>
           <TextView android:id="@+id/readingSummary" style="@style/Body"/>
         </LinearLayout>
-        <TextView android:id="@+id/readingArrow" style="@style/Arrow"/>
+        <ImageView android:id="@+id/readingArrow" style="@style/Arrow"/>
       </LinearLayout>
       <LinearLayout android:id="@+id/readingBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="12dp" android:visibility="gone">
       <TextView style="@style/Body" android:text="@string/how_many"/>
@@ -71,7 +72,7 @@
           <TextView style="@style/Heading" android:text="@string/apps"/>
           <TextView android:id="@+id/appsSummary" style="@style/Body"/>
         </LinearLayout>
-        <TextView android:id="@+id/appsArrow" style="@style/Arrow"/>
+        <ImageView android:id="@+id/appsArrow" style="@style/Arrow"/>
       </LinearLayout>
       <LinearLayout android:id="@+id/appsBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="12dp" android:visibility="gone">
       <TextView style="@style/Body" android:text="@string/apps_info"/>
@@ -85,7 +86,7 @@
           <TextView style="@style/Heading" android:text="@string/notes"/>
           <TextView android:id="@+id/notesSummary" style="@style/Body"/>
         </LinearLayout>
-        <TextView android:id="@+id/notesArrow" style="@style/Arrow"/>
+        <ImageView android:id="@+id/notesArrow" style="@style/Arrow"/>
       </LinearLayout>
       <LinearLayout android:id="@+id/notesBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="12dp" android:visibility="gone">
         <TextView style="@style/Body" android:text="@string/notes_info"/>
@@ -99,7 +100,7 @@
           <TextView style="@style/Heading" android:text="@string/interface_language"/>
           <TextView android:id="@+id/localeSummary" style="@style/Body"/>
         </LinearLayout>
-        <TextView android:id="@+id/localeArrow" style="@style/Arrow"/>
+        <ImageView android:id="@+id/localeArrow" style="@style/Arrow"/>
       </LinearLayout>
       <RadioGroup android:id="@+id/localeBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="12dp" android:visibility="gone">
         <RadioButton android:id="@+id/localePhone" android:saveEnabled="false" style="@style/Option" android:text="@string/like_phone"/>
