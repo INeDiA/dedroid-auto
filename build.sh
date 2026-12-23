@@ -1,9 +1,13 @@
 #!/bin/sh
 set -e
 cd "$(dirname "$0")"
-BT=$HOME/Android/Sdk/build-tools/36.1.0
-JAR=$HOME/Android/Sdk/platforms/android-36/android.jar
-KS=$HOME/.android/debug.keystore
+# SDK e KS si possono impostare da fuori (lo fa GitHub Actions).
+SDK=${SDK:-$HOME/Android/Sdk}
+BT=$SDK/build-tools/36.1.0
+JAR=$SDK/platforms/android-36/android.jar
+# Una chiave indicata da fuori deve esistere: crearne una nuova impedirebbe di aggiornare l'app installata.
+[ -z "$KS" ] || [ -s "$KS" ] || { echo "Chiave di firma non trovata: $KS" >&2; exit 1; }
+KS=${KS:-$HOME/.android/debug.keystore}
 rm -rf out && mkdir -p out/gen out/classes "$HOME/.android"
 [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname CN=Debug
 $BT/aapt2 compile --dir res -o out/res.zip

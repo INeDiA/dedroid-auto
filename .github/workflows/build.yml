@@ -1,0 +1,54 @@
+name: Build
+
+on:
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  # Controlla solo che l'app compili: chiave usa e getta, APK scartato.
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: SDK="$ANDROID_HOME" sh build.sh
+
+  # Compila, firma con la chiave vera e allega l'APK alla release.
+  release:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'build-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Compila e firma
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          [ -n "$SIGNING_KEY" ] || { echo "::error::Manca il segreto SIGNING_KEY"; exit 1; }
+          export KS="$RUNNER_TEMP/signing.keystore"
+          trap 'rm -f "$KS"' EXIT
+          (umask 077; printf %s "$SIGNING_KEY" | base64 -d > "$KS")
+          unset SIGNING_KEY
+          SDK="$ANDROID_HOME" sh build.sh
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --print-certs out/leggimessaggi.apk
+      - name: Allega l'APK alla release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
+          [ -n "$VERSION" ] || { echo "::error::Versione non trovata"; exit 1; }
+          APK="out/dedroidauto-v$VERSION.apk"
+          cp out/leggimessaggi.apk "$APK"
+          gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber
