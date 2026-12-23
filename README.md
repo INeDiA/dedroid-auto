@@ -1,6 +1,6 @@
 # DeDroid Auto
 
-App Android personale ("Leggi messaggi") che legge ad alta voce i messaggi in Android Auto senza Google Assistant.
+App Android personale che legge ad alta voce i messaggi in Android Auto senza Google Assistant.
 
 - Raccoglie le conversazioni dalle notifiche e le tiene solo in memoria.
 - Legge solo quando si sceglie una conversazione.
