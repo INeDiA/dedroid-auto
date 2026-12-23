@@ -2,9 +2,9 @@
 
 App Android personale che legge ad alta voce i messaggi in Android Auto senza Google Assistant.
 
-DeDroid Auto è pensata per telefoni Android degoogled, cioè senza i servizi Google: /e/OS, sistemi con microG e simili. Android Auto deve essere già installato e funzionante. Finora è stata provata solo su /e/OS con Android 16; richiede Android 13 o successivo.
+DeDroid Auto è pensata per telefoni Android degoogled, cioè senza i servizi Google. Android Auto deve essere già installato e funzionante. Finora è stata provata solo su /e/OS con Android 16; richiede Android 13 o successivo.
 
-*DeDroid Auto is made for degoogled Android phones, meaning phones without Google services: /e/OS, systems with microG and similar. Android Auto must already be installed and working. So far it has only been tested on /e/OS with Android 16; it requires Android 13 or later.*
+*DeDroid Auto is made for degoogled Android phones, meaning phones without Google services. Android Auto must already be installed and working. So far it has only been tested on /e/OS with Android 16; it requires Android 13 or later.*
 
 - Raccoglie le conversazioni dalle notifiche e le tiene solo in memoria.
 - Legge solo quando si sceglie una conversazione.
