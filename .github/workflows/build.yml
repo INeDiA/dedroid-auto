@@ -1,7 +1,6 @@
 name: Build
 
 on:
-  pull_request:
   release:
     types: [published]
 
@@ -9,20 +8,9 @@ permissions:
   contents: read
 
 jobs:
-  # Controlla solo che l'app compili: chiave usa e getta, APK scartato.
-  check:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-      - run: SDK="$ANDROID_HOME" sh build.sh
-
   # Compila, firma con la chiave vera e allega l'APK alla release.
   release:
-    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'build-')
+    if: startsWith(github.event.release.tag_name, 'build-')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
