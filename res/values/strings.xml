@@ -8,6 +8,7 @@
   <string name="notes_wrong">Choose the folder “WhatsApp Voice Notes”</string>
   <string name="read_all">Read all new messages</string>
   <string name="app_name">DeDroid Auto</string>
+  <string name="app_short">DeDroid</string>
   <string name="tagline">Your messages read aloud in Android Auto</string>
   <string name="degoogled">For degoogled Android phones, without Google services. No Google Assistant needed.</string>
   <string name="access">Notification access</string>
