@@ -8,6 +8,7 @@
   <string name="notes_wrong">Scegli la cartella «WhatsApp Voice Notes»</string>
   <string name="read_all">Leggi tutti i nuovi</string>
   <string name="app_name">DeDroid Auto</string>
+  <string name="app_short">DeDroid</string>
   <string name="tagline">I tuoi messaggi letti ad alta voce in Android Auto</string>
   <string name="degoogled">Per telefoni Android degoogled, cioè senza i servizi Google. Non serve Google Assistant.</string>
   <string name="access">Accesso alle notifiche</string>
