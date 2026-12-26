@@ -10,7 +10,7 @@ permissions:
 jobs:
   # Compila, firma con la chiave vera e allega l'APK alla release.
   release:
-    if: startsWith(github.event.release.tag_name, 'build-')
+    if: startsWith(github.event.release.tag_name, 'v') || startsWith(github.event.release.tag_name, 'build-')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

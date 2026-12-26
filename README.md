@@ -1,27 +1,117 @@
 # DeDroid Auto
 
-App Android personale che legge ad alta voce i messaggi in Android Auto senza Google Assistant.
+**Hear your messages in Android Auto, without Google Assistant.**
 
-DeDroid Auto è pensata per telefoni Android degoogled, cioè senza i servizi Google. Android Auto deve essere già installato e funzionante. Finora è stata provata solo su /e/OS con Android 16; richiede Android 13 o successivo.
+DeDroid Auto shows your recent chats on the car screen. Tap one and the app reads it aloud. It never starts reading on its own when a message arrives.
 
-*DeDroid Auto is made for degoogled Android phones, meaning phones without Google services. Android Auto must already be installed and working. So far it has only been tested on /e/OS with Android 16; it requires Android 13 or later.*
+It is made for **degoogled Android phones**, such as those running /e/OS with microG, where Google Assistant is not available to read messages.
 
-- Raccoglie le conversazioni dalle notifiche e le tiene solo in memoria.
-- Legge solo quando si sceglie una conversazione: i messaggi nuovi o, se sono già stati ascoltati, gli ultimi tre.
-- Nessuna libreria esterna, nessun permesso INTERNET.
+### [⬇ Download the latest APK](https://github.com/INeDiA/dedroid-auto/releases/latest)
 
-## Compilazione
+Free, open source, no ads, no internet access. The app is in English and Italian.
 
-`sh build.sh` crea `out/leggimessaggi.apk`. Servono un JDK (17 o successivo) e l'SDK Android in `~/Android/Sdk`, con build-tools 36.1.0 e platform android-36.
+<p align="center">
+  <img src="docs/screenshots/home.png" width="30%" alt="DeDroid Auto on the phone: notification access is on, followed by the voice, reading, messaging apps and language sections">
+  <img src="docs/screenshots/reading.png" width="30%" alt="Reading options: read the sender, skip emoji and web addresses, leave out groups, show the text in the list">
+  <img src="docs/screenshots/apps.png" width="30%" alt="Messaging apps: a switch for each app you want to hear">
+</p>
 
-`sh test.sh` prova la logica che non dipende da Android: basta il JDK.
+## What it does
 
-La chiave di firma non è nel repository: senza la stessa chiave non si può aggiornare un'app già installata.
+- Lists the conversations from the messaging apps **you** choose, with the newest first.
+- Reads the new messages in a chat when you tap it. If you have already heard them all, it repeats the last three.
+- Reads all new messages, one chat after another, with a single tap.
+- Can play the original recording of WhatsApp voice messages (optional).
+- Can skip emoji and web addresses, leave out groups, and say who wrote each message.
+- Reads in Italian, in English, or picks between the two for each chat.
 
-### Su GitHub
+It only listens. You cannot reply to messages with it.
 
-- Quando si pubblica una release con tag `build-N`, GitHub compila, firma e allega l'APK alla release.
+## What you need
 
-La chiave sta nel segreto `SIGNING_KEY` del repository (il file keystore in base64). Se manca, la build della release si ferma con un errore.
+- A phone with **Android 13 or later**.
+- **Android Auto already installed and working** with your car. DeDroid Auto does not install it or fix it.
+- A **text-to-speech engine**. If your phone has none, install [eSpeak NG](https://f-droid.org/packages/com.reecedunn.espeak/) from F-Droid: it is free, light and works offline.
 
-In Android Auto va attivato "Unknown sources" nelle impostazioni sviluppatore.
+So far the app has been tested only on /e/OS with Android 16. It may work on other phones, but nobody has confirmed it yet.
+
+## Install
+
+1. On your phone, open the [latest release](https://github.com/INeDiA/dedroid-auto/releases/latest) and download the file ending in `.apk`.
+2. Open the file. If Android asks, allow your browser or file manager to install apps.
+3. Open **DeDroid**.
+
+To update, install the newer APK over the old one. Your settings are kept.
+
+## Set up your phone
+
+1. **Notification access.** In DeDroid, tap **Turn on access** and enable DeDroid Auto. This is how the app sees your messages.
+   If Android says the setting is restricted, open the phone's **Settings → Apps → DeDroid Auto**, tap the **⋮** menu, choose **Allow restricted settings**, then try again.
+2. **Voice.** Open **Voice**, choose the **Voice language** (it starts on Italian) and tap **Test the voice**. If you hear it, you are ready.
+3. **Messaging apps.** An app appears under **Messaging apps** after its first message arrives. Every app starts switched off: switch on the ones you want to hear.
+4. **WhatsApp voice messages (optional).** Open **WhatsApp voice messages**, tap **Choose the folder**, then **Use this folder**. The app can read only that folder.
+
+## Set up Android Auto
+
+Android Auto hides apps that do not come from an app store until you allow them. You only need to do this once:
+
+1. Open the Android Auto settings on your phone.
+2. Scroll down to **Version**, tap it, then tap the version details 10 times and confirm.
+3. Open the **⋮** menu, choose **Developer settings** and turn on **Unknown sources**.
+4. Connect the phone to the car. **DeDroid** appears among the apps.
+
+Menu names can change slightly between versions of Android Auto.
+
+## Use it in the car
+
+| To do this | Do this |
+|---|---|
+| Hear one chat | Tap it. **●** means it has new messages, **✓** means you have heard it. |
+| Hear everything new | Tap **Read all new messages**. |
+| Go to the next chat with new messages | Tap **Next**. |
+| Hear the last reading again | Tap **Previous**. |
+| Stop | Tap **Pause**. |
+
+Music pauses while a message is read. Set everything up before you drive.
+
+## Privacy
+
+- **No internet permission.** The app itself cannot send anything anywhere.
+- **Only Android Auto can see your chats.** Other apps that ask DeDroid Auto for the list are refused.
+- **Message text stays in memory.** At most the last 20 messages are kept, and they are gone when the app stops.
+- **Audio is temporary.** To play a message, the app creates a private audio file and deletes it when the reading ends.
+- **What is saved on the phone:** your settings, the list of messaging apps, and codes that mark messages as heard. No text and no names.
+- **Event log.** To help find problems, the app keeps a small log on the phone with times, app names and technical events. It never contains message text or senders, and it is never sent.
+- **Your speech engine is a separate app.** It receives the text to read. Choose one you trust; eSpeak NG works offline.
+- Message previews on the car screen are off unless you turn them on.
+
+## If something is wrong
+
+| Problem | Try this |
+|---|---|
+| DeDroid does not appear in the car | Check **Unknown sources** in the Android Auto settings, then reconnect the phone. |
+| The list is empty | Check notification access, and that your messaging app is switched on in DeDroid. Then wait for a new message. |
+| A messaging app is not listed | It appears only after a new message, and only if its notifications are in Android's conversation format. |
+| No voice, or the wrong language | Open **Voice**, check the engine and the language, and tap **Test the voice**. |
+| A voice message is not played | If the app is not sure which recording belongs to the message, it does not play it. |
+
+Still stuck? [Open an issue](https://github.com/INeDiA/dedroid-auto/issues) with your phone model, Android version and what happened. Issues are public: remove names and messages from any screenshot.
+
+## Build it yourself
+
+You need a JDK (17 or later) and the Android SDK in `~/Android/Sdk`, with build-tools 36.1.0 and platform android-36. There are no external libraries.
+
+```sh
+sh build.sh   # creates out/leggimessaggi.apk
+sh test.sh    # tests the logic that does not depend on Android; needs only the JDK
+```
+
+Without a signing key, `build.sh` creates a test key for you. An APK signed with your own key cannot update the one from the releases page: uninstall that one first.
+
+Publishing a release with a tag starting with `v` or `build-` makes GitHub build, sign and attach the APK. The key is in the repository secret `SIGNING_KEY` and is never in the code.
+
+## License
+
+[GNU General Public License v3.0 or later](LICENSE). You may use, study, change and share the app; if you distribute a modified version, you must share its source code under the same license.
+
+DeDroid Auto is an independent project, not affiliated with Google, Meta or the e Foundation. Android Auto and WhatsApp are trademarks of their owners.
