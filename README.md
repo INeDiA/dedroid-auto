@@ -11,11 +11,15 @@ It is made for **degoogled Android phones**, such as those running /e/OS with mi
 Free, open source, no ads, no internet access. The app is in English and Italian.
 
 <p align="center">
-  <img src="docs/screenshots/car-list.png" width="49%" alt="In the car: Read all new messages, then four chats with new messages from WhatsApp, Telegram and SMS, each with the icon of its app">
-  <img src="docs/screenshots/car-reading.png" width="49%" alt="In the car: the chat with Emma being read, with previous, pause and next buttons">
+  <img src="docs/screenshots/car-split.png" width="98%" alt="In the car: the list of chats in DeDroid next to the map of a navigation app">
 </p>
 
-<p align="center"><em>In the car. All chats shown here are made up.</em></p>
+<p align="center">
+  <img src="docs/screenshots/car-list.png" width="49%" alt="In the car: Read all new messages, then four chats with new messages from WhatsApp, Telegram and SMS, each with the icon of its app">
+  <img src="docs/screenshots/car-reading.png" width="49%" alt="In the car: the chat with Emma being read, with the contact photo and the previous, pause and next buttons">
+</p>
+
+<p align="center"><em>In the car. Chats, contact photo and location are made up. The map belongs to a separate navigation app.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/home.png" width="30%" alt="DeDroid Auto on the phone: notification access is on, followed by the voice, reading, messaging apps and language sections">
