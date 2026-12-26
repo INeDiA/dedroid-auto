@@ -11,10 +11,19 @@ It is made for **degoogled Android phones**, such as those running /e/OS with mi
 Free, open source, no ads, no internet access. The app is in English and Italian.
 
 <p align="center">
+  <img src="docs/screenshots/car-list.png" width="49%" alt="In the car: Read all new messages, then the chats with Emma, already heard, and Noah, with one new message">
+  <img src="docs/screenshots/car-reading.png" width="49%" alt="In the car: the chat with Emma being read, with previous, pause and next buttons">
+</p>
+
+<p align="center"><em>In the car. All chats shown here are made up.</em></p>
+
+<p align="center">
   <img src="docs/screenshots/home.png" width="30%" alt="DeDroid Auto on the phone: notification access is on, followed by the voice, reading, messaging apps and language sections">
   <img src="docs/screenshots/reading.png" width="30%" alt="Reading options: read the sender, skip emoji and web addresses, leave out groups, show the text in the list">
   <img src="docs/screenshots/apps.png" width="30%" alt="Messaging apps: a switch for each app you want to hear">
 </p>
+
+<p align="center"><em>On the phone.</em></p>
 
 ## What it does
 
