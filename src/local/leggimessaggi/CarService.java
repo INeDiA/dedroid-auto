@@ -18,6 +18,9 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class CarService extends MediaBrowserService {
+    /** L'unica app che può vedere le conversazioni e comandare la lettura. */
+    private static final String ANDROID_AUTO = "com.google.android.projection.gearhead";
+
     private MediaSession session;
     private Speaker speaker;
     private String current;
@@ -191,7 +194,10 @@ public class CarService extends MediaBrowserService {
     }
 
     @Override public BrowserRoot onGetRoot(String pkg, int uid, Bundle hints) {
-        Trace.add("collegato: " + pkg);
+        /* Android ha già verificato che pkg appartenga davvero a chi si collega. */
+        boolean allowed = pkg.equals(ANDROID_AUTO);
+        Trace.add((allowed ? "collegato: " : "rifiutato: ") + pkg);
+        if (!allowed) return null;
         return new BrowserRoot("root", null);
     }
 
