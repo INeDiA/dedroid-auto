@@ -7,8 +7,6 @@ import java.util.*;
 
 /** Opzioni di lettura, e cosa è già stato ascoltato (solo codici, mai testi). */
 final class Prefs {
-    static final int UNHEARD = 0;
-
     static SharedPreferences get(Context c) { return c.getSharedPreferences("app", Context.MODE_PRIVATE); }
 
     static boolean details(Context c) { return get(c).getBoolean("dettagli", false); }
@@ -17,8 +15,6 @@ final class Prefs {
     static boolean preview(Context c) { return get(c).getBoolean("anteprima", false); }
     /** Velocità in decimi: 10 è quella normale. */
     static int speed(Context c) { return get(c).getInt("velocita", 10); }
-    /** Quanti messaggi leggere; UNHEARD per i soli non ascoltati. */
-    static int count(Context c) { return get(c).getInt("quanti", 5); }
     static String language(Context c) { return get(c).getString("lingua", "it"); }
     static long clearedAt(Context c) { return get(c).getLong("svuotato", 0); }
 
