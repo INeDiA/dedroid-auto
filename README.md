@@ -30,6 +30,7 @@ Free, open source, no ads, no internet access. The app is in English and Italian
 - Lists the conversations from the messaging apps **you** choose, with the newest first.
 - Reads the new messages in a chat when you tap it. If you have already heard them all, it repeats the last three.
 - Reads all new messages, one chat after another, with a single tap.
+- Shows the contact photo while a chat is read, or the app icon if there is no photo.
 - Can play the original recording of WhatsApp voice messages (optional).
 - Can skip emoji and web addresses, leave out groups, and say who wrote each message.
 - Reads in Italian, in English, or picks between the two for each chat.
@@ -87,12 +88,12 @@ Music pauses while a message is read. Set everything up before you drive.
 
 - **No internet permission.** The app itself cannot send anything anywhere.
 - **Only Android Auto can see your chats.** Other apps that ask DeDroid Auto for the list are refused.
-- **Message text stays in memory.** At most the last 20 messages are kept, and they are gone when the app stops.
+- **Message text and contact photos stay in memory.** At most the last 20 messages are kept, and they are gone when the app stops.
 - **Audio is temporary.** To play a message, the app creates a private audio file and deletes it when the reading ends.
 - **What is saved on the phone:** your settings, the list of messaging apps, and codes that mark messages as heard. No text and no names.
 - **Event log.** To help find problems, the app keeps a small log on the phone with times, app names and technical events. It never contains message text or senders, and it is never sent.
 - **Your speech engine is a separate app.** It receives the text to read. Choose one you trust; eSpeak NG works offline.
-- Message previews on the car screen are off unless you turn them on.
+- Message previews on the car screen are off unless you turn them on. Names and contact photos are visible to anyone in the car.
 
 ## If something is wrong
 
