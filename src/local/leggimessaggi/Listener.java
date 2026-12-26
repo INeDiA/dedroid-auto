@@ -45,6 +45,8 @@ public class Listener extends NotificationListenerService {
         String app = Apps.name(this, pkg);
             String title = str(e.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE));
             String group = e.getBoolean(Notification.EXTRA_IS_GROUP_CONVERSATION) ? title : "";
+            Messages.Msg last = null;
+            Person sender = null;
             for (Parcelable p : messages) {
                 if (!(p instanceof Bundle)) continue;
                 Bundle m = (Bundle) p;
@@ -54,8 +56,11 @@ public class Listener extends NotificationListenerService {
                 /* Senza mittente è un messaggio scritto da me. */
                 if (from.isEmpty() || text.isEmpty()) continue;
                 if (m.getLong("time") <= Prefs.clearedAt(this)) continue;
-                Messages.add(new Messages.Msg(pkg, app, from, group, text, m.getLong("time")));
+                last = new Messages.Msg(pkg, app, from, group, text, m.getLong("time"));
+                sender = person;
+                Messages.add(last);
             }
+            if (last != null) Photos.remember(this, last, n, sender);
         Trace.add("notifica " + app + ", messaggi in elenco: " + Messages.all().size());
     }
 

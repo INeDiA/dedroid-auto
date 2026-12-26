@@ -52,5 +52,6 @@ final class Prefs {
     static void clear(Context c) {
         get(c).edit().putLong("svuotato", System.currentTimeMillis()).apply();
         Messages.clear();
+        Photos.prune();
     }
 }

@@ -31,6 +31,7 @@ public class CarService extends MediaBrowserService {
     private final Set<String> visited = new HashSet<>();
     /** Ultimo testo letto, per riascoltarlo anche se nel frattempo risulta ascoltato. */
     private String lastTitle;
+    private Bitmap lastPhoto;
     private List<Object> lastParts;
     private boolean lastEnglish;
 
@@ -55,7 +56,7 @@ public class CarService extends MediaBrowserService {
             @Override public void onSkipToNext() { Trace.add("comando avanti"); next(); }
             @Override public void onSkipToPrevious() {
                 Trace.add("comando indietro");
-                if (lastParts == null) read(current); else play(lastTitle, lastParts, lastEnglish);
+                if (lastParts == null) read(current); else play(lastTitle, lastPhoto, lastParts, lastEnglish);
             }
             @Override public void onPause() { Trace.add("comando pausa"); speaker.stop(); }
             @Override public void onStop() { Trace.add("comando stop"); speaker.stop(); }
@@ -116,7 +117,7 @@ public class CarService extends MediaBrowserService {
         if (id != null) { read(id); return; }
         all = false;
         boolean english = Prefs.english(this, "");
-        play(getString(R.string.no_messages), List.of(Prefs.spoken(this, english).getString(R.string.say_no_new)), english);
+        play(getString(R.string.no_messages), null, List.of(Prefs.spoken(this, english).getString(R.string.say_no_new)), english);
     }
 
     /** Legge la conversazione scelta; senza scelta, la più recente. */
@@ -125,6 +126,7 @@ public class CarService extends MediaBrowserService {
         List<Messages.Msg> chat = id == null ? null : chats.get(id);
         if (chat == null && !chats.isEmpty()) chat = chats.values().iterator().next();
         String title = getString(R.string.no_messages);
+        Bitmap photo = null;
         boolean english = Prefs.english(this, "");
         List<Object> parts = new ArrayList<>();
         current = null;
@@ -134,6 +136,7 @@ public class CarService extends MediaBrowserService {
             current = last.conversation();
             visited.add(current);
             title = last.group.isEmpty() ? last.from : last.group;
+            photo = Photos.of(this, last);
             List<Messages.Msg> chosen = Choice.of(chat, m -> Prefs.heard(this, m.id));
             StringBuilder words = new StringBuilder();
             Map<String, Uri> notes = new HashMap<>();
@@ -161,9 +164,10 @@ public class CarService extends MediaBrowserService {
         }
         if (parts.isEmpty()) parts.add(Prefs.spoken(this, english).getString(R.string.say_none));
         lastTitle = title;
+        lastPhoto = photo;
         lastParts = parts;
         lastEnglish = english;
-        play(title, parts, english);
+        play(title, photo, parts, english);
     }
 
     private static void addText(List<Object> parts, StringBuilder b) {
@@ -171,10 +175,11 @@ public class CarService extends MediaBrowserService {
         b.setLength(0);
     }
 
-    private void play(String title, List<Object> parts, boolean english) {
+    private void play(String title, Bitmap photo, List<Object> parts, boolean english) {
         session.setActive(true);
         session.setMetadata(new MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, title)
+                .putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, photo)
                 .putString(MediaMetadata.METADATA_KEY_ARTIST, getString(R.string.app_name)).build());
         state(PlaybackState.STATE_BUFFERING);
         try {

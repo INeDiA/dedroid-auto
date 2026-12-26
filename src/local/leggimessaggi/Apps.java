@@ -4,8 +4,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import java.util.*;
 
 /** App scelte per la lettura. */
@@ -31,7 +29,7 @@ final class Apps {
 
     static void choose(Context c, String pkg, boolean on) {
         Set<String> set = chosen(c);
-        if (on) set.add(pkg); else { set.remove(pkg); Messages.remove(pkg); }
+        if (on) set.add(pkg); else { set.remove(pkg); Messages.remove(pkg); Photos.prune(); }
         prefs(c).edit().putStringSet("scelte", set).remove("escluse").apply();
         if (on) Listener.reload();
     }
@@ -44,10 +42,7 @@ final class Apps {
         Bitmap icon = icons.get(pkg);
         if (icon != null) return icon;
         try {
-            Drawable d = c.getPackageManager().getApplicationIcon(pkg);
-            icon = Bitmap.createBitmap(ICON, ICON, Bitmap.Config.ARGB_8888);
-            d.setBounds(0, 0, ICON, ICON);
-            d.draw(new Canvas(icon));
+            icon = Photos.draw(c.getPackageManager().getApplicationIcon(pkg), ICON);
             icons.put(pkg, icon);
             return icon;
         } catch (PackageManager.NameNotFoundException e) {
