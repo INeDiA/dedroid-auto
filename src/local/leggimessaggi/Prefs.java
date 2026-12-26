@@ -5,7 +5,7 @@ import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import java.util.*;
 
-/** Opzioni di lettura, e cosa è già stato ascoltato (solo codici, mai testi). */
+/** Reading options, and what has already been heard (only codes, never texts). */
 final class Prefs {
     static SharedPreferences get(Context c) { return c.getSharedPreferences("app", Context.MODE_PRIVATE); }
 
@@ -13,15 +13,15 @@ final class Prefs {
     static boolean clean(Context c) { return get(c).getBoolean("pulisci", true); }
     static boolean noGroups(Context c) { return get(c).getBoolean("senzaGruppi", false); }
     static boolean preview(Context c) { return get(c).getBoolean("anteprima", false); }
-    /** Velocità in decimi: 10 è quella normale. */
+    /** Speed in tenths: 10 is normal. */
     static int speed(Context c) { return get(c).getInt("velocita", 10); }
     static String language(Context c) { return get(c).getString("lingua", "it"); }
     static long clearedAt(Context c) { return get(c).getLong("svuotato", 0); }
 
-    /** Pacchetto del lettore vocale scelto; vuoto per quello predefinito del telefono. */
+    /** Package of the chosen speech engine; empty for the phone's default. */
     static String engine(Context c) { return get(c).getString("lettore", ""); }
 
-    /** Se leggere questo testo in inglese; senza testo vale la lingua dell'app. */
+    /** Whether to read this text in English; without text, the app language decides. */
     static boolean english(Context c, String text) {
         String language = language(c);
         if (!language.equals("auto")) return language.equals("en");
@@ -29,7 +29,7 @@ final class Prefs {
                 : Text.english(text);
     }
 
-    /** Le frasi dette a voce seguono la lingua della voce, non quella dell'app. */
+    /** Spoken phrases follow the voice language, not the app language. */
     static Context spoken(Context c, boolean english) {
         Configuration config = new Configuration(c.getResources().getConfiguration());
         config.setLocale(english ? Locale.UK : Locale.ITALY);
@@ -52,5 +52,6 @@ final class Prefs {
     static void clear(Context c) {
         get(c).edit().putLong("svuotato", System.currentTimeMillis()).apply();
         Messages.clear();
+        Photos.prune();
     }
 }

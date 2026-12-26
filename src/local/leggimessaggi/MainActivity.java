@@ -87,7 +87,7 @@ public class MainActivity extends Activity {
         });
     }
 
-    /** Apre e chiude una sezione; chiusa mostra il riassunto delle scelte. */
+    /** Opens and closes a section; when closed it shows a summary of the choices. */
     private void section(int header, int body, int arrow) {
         findViewById(header).setOnClickListener(v -> {
             View content = findViewById(body);
@@ -113,7 +113,7 @@ public class MainActivity extends Activity {
         ((TextView) findViewById(R.id.appsSummary)).setText(on.isEmpty() ? getString(R.string.none) : String.join(", ", on));
     }
 
-    /** Il pulsante che corrisponde alla lingua scelta per l'app. */
+    /** The button that matches the language chosen for the app. */
     private int localeButton() {
         LocaleList list = getSystemService(LocaleManager.class).getApplicationLocales();
         return list.isEmpty() ? R.id.localePhone
@@ -151,10 +151,10 @@ public class MainActivity extends Activity {
         ((Button) findViewById(R.id.notesButton)).setText(on ? R.string.notes_disable : R.string.notes_choose);
     }
 
-    /** Ricontrolla stato e app ogni volta che si torna sulla schermata. */
+    /** Checks the status and the apps again every time the screen comes back. */
     @Override protected void onResume() {
         super.onResume();
-        /* Ricreato ogni volta: così si accorge di un lettore vocale appena installato. */
+        /* Recreated every time, so it notices a speech engine that has just been installed. */
         engines();
         newSpeaker();
         notes();
@@ -184,7 +184,7 @@ public class MainActivity extends Activity {
                 s.setCompoundDrawables(icon, null, null, null);
                 s.setCompoundDrawablePadding((int) (16 * dp));
             } catch (PackageManager.NameNotFoundException e) {
-                Trace.add("icona non trovata");
+                Trace.add("icon not found");
             }
             s.setChecked(Apps.enabled(this, pkg));
             s.setOnCheckedChangeListener((v, on) -> {
@@ -205,7 +205,7 @@ public class MainActivity extends Activity {
         });
     }
 
-    /** I lettori vocali installati, più quello predefinito del telefono. */
+    /** The installed speech engines, plus the phone's default. */
     private Map<String, String> installed() {
         Map<String, String> out = new LinkedHashMap<>();
         out.put("", getString(R.string.engine_default));
@@ -241,7 +241,7 @@ public class MainActivity extends Activity {
         });
     }
 
-    /** Lettori liberi consigliati, mostrati solo se non ci sono già. */
+    /** Suggested free engines, shown only if not already installed. */
     private void suggestions() {
         LinearLayout list = findViewById(R.id.suggestions);
         list.removeAllViews();

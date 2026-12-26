@@ -18,47 +18,48 @@ import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class CarService extends MediaBrowserService {
-    /** L'unica app che può vedere le conversazioni e comandare la lettura. */
+    /** The only app that can see the conversations and control reading. */
     private static final String ANDROID_AUTO = "com.google.android.projection.gearhead";
 
     private MediaSession session;
     private Speaker speaker;
     private String current;
-    /** Messaggi in lettura, da segnare come ascoltati alla fine. */
+    /** Messages being read, to be marked as heard at the end. */
     private List<String> reading = new ArrayList<>();
-    /** Lettura di tutte le conversazioni nuove, con quelle già passate in questo giro. */
+    /** Reading all new conversations, and those already covered in this round. */
     private boolean all;
     private final Set<String> visited = new HashSet<>();
-    /** Ultimo testo letto, per riascoltarlo anche se nel frattempo risulta ascoltato. */
+    /** Last text read, to hear it again even if it is now marked as heard. */
     private String lastTitle;
+    private Bitmap lastPhoto;
     private List<Object> lastParts;
     private boolean lastEnglish;
 
     @Override public void onCreate() {
         super.onCreate();
         Trace.init(this);
-        Trace.add("servizio creato");
+        Trace.add("service created");
         session = new MediaSession(this, Speaker.TAG);
         session.setCallback(new MediaSession.Callback() {
             @Override public void onPlay() {
-                /* Al collegamento Android Auto può riprendere da solo l'ultima app: senza una scelta non si legge. */
-                Trace.add(current == null ? "comando play ignorato, nessuna scelta" : "comando play");
+                /* On connection Android Auto may resume the last app by itself: without a choice, nothing is read. */
+                Trace.add(current == null ? "play command ignored, nothing chosen" : "play command");
                 if (current == null) { state(PlaybackState.STATE_PAUSED); return; }
                 all = false;
                 read(current);
             }
             @Override public void onPlayFromMediaId(String id, Bundle extras) {
-                Trace.add("scelta voce");
+                Trace.add("item chosen");
                 if (id.equals("tutti")) readAll();
                 else if (!id.equals("voce")) { all = false; read(id); }
             }
-            @Override public void onSkipToNext() { Trace.add("comando avanti"); next(); }
+            @Override public void onSkipToNext() { Trace.add("next command"); next(); }
             @Override public void onSkipToPrevious() {
-                Trace.add("comando indietro");
-                if (lastParts == null) read(current); else play(lastTitle, lastParts, lastEnglish);
+                Trace.add("previous command");
+                if (lastParts == null) read(current); else play(lastTitle, lastPhoto, lastParts, lastEnglish);
             }
-            @Override public void onPause() { Trace.add("comando pausa"); speaker.stop(); }
-            @Override public void onStop() { Trace.add("comando stop"); speaker.stop(); }
+            @Override public void onPause() { Trace.add("pause command"); speaker.stop(); }
+            @Override public void onStop() { Trace.add("stop command"); speaker.stop(); }
         });
         setSessionToken(session.getSessionToken());
         speaker = new Speaker(this, new Speaker.Listener() {
@@ -102,7 +103,7 @@ public class CarService extends MediaBrowserService {
         return Next.after(new ArrayList<>(chats.keySet()), unheard, current, skip);
     }
 
-    /** Legge una dopo l'altra le conversazioni con messaggi nuovi, dalla prima in elenco. */
+    /** Reads the conversations with new messages one after another, from the top of the list. */
     private void readAll() {
         current = null;
         visited.clear();
@@ -110,21 +111,22 @@ public class CarService extends MediaBrowserService {
         next();
     }
 
-    /** Passa alla prossima conversazione con messaggi nuovi. */
+    /** Moves to the next conversation with new messages. */
     private void next() {
         String id = nextUnheard(all ? visited : Collections.emptySet());
         if (id != null) { read(id); return; }
         all = false;
         boolean english = Prefs.english(this, "");
-        play(getString(R.string.no_messages), List.of(Prefs.spoken(this, english).getString(R.string.say_no_new)), english);
+        play(getString(R.string.no_messages), null, List.of(Prefs.spoken(this, english).getString(R.string.say_no_new)), english);
     }
 
-    /** Legge la conversazione scelta; senza scelta, la più recente. */
+    /** Reads the chosen conversation; without a choice, the newest. */
     private void read(String id) {
         Map<String, List<Messages.Msg>> chats = chats();
         List<Messages.Msg> chat = id == null ? null : chats.get(id);
         if (chat == null && !chats.isEmpty()) chat = chats.values().iterator().next();
         String title = getString(R.string.no_messages);
+        Bitmap photo = null;
         boolean english = Prefs.english(this, "");
         List<Object> parts = new ArrayList<>();
         current = null;
@@ -134,6 +136,7 @@ public class CarService extends MediaBrowserService {
             current = last.conversation();
             visited.add(current);
             title = last.group.isEmpty() ? last.from : last.group;
+            photo = Photos.of(this, last);
             List<Messages.Msg> chosen = Choice.of(chat, m -> Prefs.heard(this, m.id));
             StringBuilder words = new StringBuilder();
             Map<String, Uri> notes = new HashMap<>();
@@ -153,7 +156,7 @@ public class CarService extends MediaBrowserService {
                 reading.add(m.id);
                 if (details && !m.group.isEmpty()) b.append(clean(m.from)).append(": ");
                 if (!notes.containsKey(m.id)) { b.append(clean(m.text)).append(". "); continue; }
-                /* Il vocale si inserisce al suo posto, tra i testi prima e dopo. */
+                /* The voice message goes in its place, between the texts before and after it. */
                 addText(parts, b);
                 parts.add(notes.get(m.id));
             }
@@ -161,9 +164,10 @@ public class CarService extends MediaBrowserService {
         }
         if (parts.isEmpty()) parts.add(Prefs.spoken(this, english).getString(R.string.say_none));
         lastTitle = title;
+        lastPhoto = photo;
         lastParts = parts;
         lastEnglish = english;
-        play(title, parts, english);
+        play(title, photo, parts, english);
     }
 
     private static void addText(List<Object> parts, StringBuilder b) {
@@ -171,10 +175,11 @@ public class CarService extends MediaBrowserService {
         b.setLength(0);
     }
 
-    private void play(String title, List<Object> parts, boolean english) {
+    private void play(String title, Bitmap photo, List<Object> parts, boolean english) {
         session.setActive(true);
         session.setMetadata(new MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, title)
+                .putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, photo)
                 .putString(MediaMetadata.METADATA_KEY_ARTIST, getString(R.string.app_name)).build());
         state(PlaybackState.STATE_BUFFERING);
         try {
@@ -186,7 +191,7 @@ public class CarService extends MediaBrowserService {
             startForegroundService(new Intent(this, CarService.class));
             startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
         } catch (Exception e) {
-            Trace.add("servizio in primo piano negato: " + e);
+            Trace.add("foreground service denied: " + e);
         }
         speaker.say(parts, english);
     }
@@ -200,9 +205,9 @@ public class CarService extends MediaBrowserService {
     }
 
     @Override public BrowserRoot onGetRoot(String pkg, int uid, Bundle hints) {
-        /* Android ha già verificato che pkg appartenga davvero a chi si collega. */
+        /* Android has already verified that pkg really belongs to the caller. */
         boolean allowed = pkg.equals(ANDROID_AUTO);
-        Trace.add((allowed ? "collegato: " : "rifiutato: ") + pkg);
+        Trace.add((allowed ? "connected: " : "refused: ") + pkg);
         if (!allowed) return null;
         return new BrowserRoot("root", null);
     }
@@ -231,7 +236,7 @@ public class CarService extends MediaBrowserService {
         }
         if (items.isEmpty()) items.add(item("vuoto", getString(R.string.no_messages),
                 Apps.chosen(this).isEmpty() ? getString(R.string.no_apps_chosen) : ""));
-        Trace.add("elenco richiesto, voci: " + items.size());
+        Trace.add("list requested, items: " + items.size());
         result.sendResult(items);
     }
 
@@ -245,7 +250,7 @@ public class CarService extends MediaBrowserService {
     }
 
     @Override public void onDestroy() {
-        Trace.add("servizio chiuso");
+        Trace.add("service closed");
         Messages.onChange(null);
         speaker.shutdown();
         session.release();

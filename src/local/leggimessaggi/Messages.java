@@ -2,13 +2,13 @@ package local.leggimessaggi;
 
 import java.util.*;
 
-/** Ultimi messaggi ricevuti, tenuti solo in memoria. */
+/** Latest messages received, kept only in memory. */
 final class Messages {
     static final class Msg {
         final String id, pkg, app, from, group, text;
         final long time;
 
-        /** Chiave della conversazione: il gruppo, oppure il mittente. */
+        /** Conversation key: the group, or the sender. */
         String conversation() {
             return Integer.toHexString(Objects.hash(pkg, group.isEmpty() ? from : group, group.isEmpty()));
         }
@@ -36,7 +36,7 @@ final class Messages {
 
     static synchronized List<Msg> all() { return new ArrayList<>(list); }
 
-    /** Messaggi raggruppati per conversazione, dalla più recente; dentro, in ordine di arrivo. */
+    /** Messages grouped by conversation, newest first; inside each one, in order of arrival. */
     static synchronized Map<String, List<Msg>> conversations() {
         Map<String, List<Msg>> out = new LinkedHashMap<>();
         for (Msg m : list) out.computeIfAbsent(m.conversation(), k -> new ArrayList<>()).add(0, m);
