@@ -8,9 +8,9 @@ permissions:
   contents: read
 
 jobs:
-  # Compila, firma con la chiave vera e allega l'APK alla release.
+  # Builds, signs with the real key and attaches the APK to the release.
   release:
-    if: startsWith(github.event.release.tag_name, 'build-')
+    if: startsWith(github.event.release.tag_name, 'v') || startsWith(github.event.release.tag_name, 'build-')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -19,24 +19,24 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Compila e firma
+      - name: Build and sign
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
         run: |
-          [ -n "$SIGNING_KEY" ] || { echo "::error::Manca il segreto SIGNING_KEY"; exit 1; }
+          [ -n "$SIGNING_KEY" ] || { echo "::error::The SIGNING_KEY secret is missing"; exit 1; }
           export KS="$RUNNER_TEMP/signing.keystore"
           trap 'rm -f "$KS"' EXIT
           (umask 077; printf %s "$SIGNING_KEY" | base64 -d > "$KS")
           unset SIGNING_KEY
           SDK="$ANDROID_HOME" sh build.sh
           "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --print-certs out/leggimessaggi.apk
-      - name: Allega l'APK alla release
+      - name: Attach the APK to the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
         run: |
           VERSION=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
-          [ -n "$VERSION" ] || { echo "::error::Versione non trovata"; exit 1; }
+          [ -n "$VERSION" ] || { echo "::error::Version not found"; exit 1; }
           APK="out/dedroidauto-v$VERSION.apk"
           cp out/leggimessaggi.apk "$APK"
           gh release upload "$TAG" "$APK" --repo "$GITHUB_REPOSITORY" --clobber
