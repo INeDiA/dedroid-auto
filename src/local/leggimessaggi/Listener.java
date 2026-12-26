@@ -4,6 +4,7 @@ import android.app.Notification;
 import android.app.Person;
 import android.os.Bundle;
 import android.os.Parcelable;
+import android.os.Process;
 import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 import android.util.Log;
@@ -40,7 +41,7 @@ public class Listener extends NotificationListenerService {
         /* Only conversations, the format used by messaging apps. */
         Parcelable[] messages = e.getParcelableArray(Notification.EXTRA_MESSAGES);
         if (messages == null) return;
-        Apps.remember(this, pkg);
+        Apps.remember(this, pkg, !s.getUser().equals(Process.myUserHandle()));
         if (!Apps.enabled(this, pkg)) return;
         String app = Apps.name(this, pkg);
             String title = str(e.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE));
