@@ -19,7 +19,7 @@ Free, open source, no ads, no internet access. The app is in English and Italian
   <img src="docs/screenshots/car-reading.png" width="49%" alt="In the car: the chat with Emma being read, with the contact photo and the previous, pause and next buttons">
 </p>
 
-<p align="center"><em>In the car. Chats, contact photo and location are made up. The map belongs to a separate navigation app.</em></p>
+<p align="center"><em>In the car. Chats, contact photo and location are made up. The map is from <a href="https://www.magicearth.com">Magic Earth</a>, a separate app; map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</em></p>
 
 <p align="center">
   <img src="docs/screenshots/home.png" width="30%" alt="DeDroid Auto on the phone: notification access is on, followed by the voice, reading, messaging apps and language sections">
