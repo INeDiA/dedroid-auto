@@ -50,13 +50,6 @@
         <ImageView android:id="@+id/readingArrow" style="@style/Arrow"/>
       </LinearLayout>
       <LinearLayout android:id="@+id/readingBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="12dp" android:visibility="gone">
-      <TextView style="@style/Body" android:text="@string/how_many"/>
-      <RadioGroup android:id="@+id/count" android:layout_width="match_parent" android:layout_height="wrap_content">
-        <RadioButton android:id="@+id/count1" style="@style/Option" android:text="@string/only_last"/>
-        <RadioButton android:id="@+id/count3" style="@style/Option" />
-        <RadioButton android:id="@+id/count5" style="@style/Option" />
-        <RadioButton android:id="@+id/countNew" style="@style/Option" android:text="@string/only_unheard"/>
-      </RadioGroup>
       <Switch android:id="@+id/details" style="@style/Option" android:text="@string/details"/>
       <Switch android:id="@+id/clean" style="@style/Option" android:text="@string/clean"/>
       <Switch android:id="@+id/noGroups" style="@style/Option" android:text="@string/no_groups"/>

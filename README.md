@@ -7,12 +7,14 @@ DeDroid Auto è pensata per telefoni Android degoogled, cioè senza i servizi Go
 *DeDroid Auto is made for degoogled Android phones, meaning phones without Google services. Android Auto must already be installed and working. So far it has only been tested on /e/OS with Android 16; it requires Android 13 or later.*
 
 - Raccoglie le conversazioni dalle notifiche e le tiene solo in memoria.
-- Legge solo quando si sceglie una conversazione.
+- Legge solo quando si sceglie una conversazione: i messaggi nuovi o, se sono già stati ascoltati, gli ultimi tre.
 - Nessuna libreria esterna, nessun permesso INTERNET.
 
 ## Compilazione
 
 `sh build.sh` crea `out/leggimessaggi.apk`. Servono un JDK (17 o successivo) e l'SDK Android in `~/Android/Sdk`, con build-tools 36.1.0 e platform android-36.
+
+`sh test.sh` prova la logica che non dipende da Android: basta il JDK.
 
 La chiave di firma non è nel repository: senza la stessa chiave non si può aggiornare un'app già installata.
 

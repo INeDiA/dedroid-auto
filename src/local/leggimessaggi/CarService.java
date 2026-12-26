@@ -40,8 +40,7 @@ public class CarService extends MediaBrowserService {
             @Override public void onPlay() { Trace.add("comando play"); all = false; read(current); }
             @Override public void onPlayFromMediaId(String id, Bundle extras) {
                 Trace.add("scelta voce");
-                if (id.equals("svuota")) Prefs.clear(CarService.this);
-                else if (id.equals("tutti")) readAll();
+                if (id.equals("tutti")) readAll();
                 else if (!id.equals("voce")) { all = false; read(id); }
             }
             @Override public void onSkipToNext() { Trace.add("comando avanti"); next(); }
@@ -126,12 +125,7 @@ public class CarService extends MediaBrowserService {
             current = last.conversation();
             visited.add(current);
             title = last.group.isEmpty() ? last.from : last.group;
-            int count = all ? Prefs.UNHEARD : Prefs.count(this);
-            List<Messages.Msg> chosen = new ArrayList<>();
-            for (Messages.Msg m : chat) if (count != Prefs.UNHEARD || !Prefs.heard(this, m.id)) chosen.add(m);
-            /* Mai più di dieci, per non parlare troppo a lungo. */
-            int max = count == Prefs.UNHEARD ? 10 : count;
-            chosen = chosen.subList(Math.max(0, chosen.size() - max), chosen.size());
+            List<Messages.Msg> chosen = Choice.of(chat, m -> Prefs.heard(this, m.id));
             StringBuilder words = new StringBuilder();
             Map<String, Uri> notes = new HashMap<>();
             for (Messages.Msg m : chosen) {
@@ -154,7 +148,6 @@ public class CarService extends MediaBrowserService {
                 addText(parts, b);
                 parts.add(notes.get(m.id));
             }
-            if (chosen.isEmpty()) b.append(spoken.getString(R.string.say_no_new));
             addText(parts, b);
         }
         if (parts.isEmpty()) parts.add(Prefs.spoken(this, english).getString(R.string.say_none));
@@ -226,7 +219,6 @@ public class CarService extends MediaBrowserService {
         }
         if (items.isEmpty()) items.add(item("vuoto", getString(R.string.no_messages),
                 Apps.chosen(this).isEmpty() ? getString(R.string.no_apps_chosen) : ""));
-        else if (!Messages.all().isEmpty()) items.add(item("svuota", getString(R.string.clear), ""));
         Trace.add("elenco richiesto, voci: " + items.size());
         result.sendResult(items);
     }
