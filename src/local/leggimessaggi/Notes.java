@@ -8,18 +8,18 @@ import android.provider.DocumentsContract;
 import android.provider.DocumentsContract.Document;
 import java.util.*;
 
-/** I vocali di WhatsApp, letti dalla sola cartella scelta dall'utente. */
+/** WhatsApp voice messages, read only from the folder chosen by the user. */
 final class Notes {
     static final String FOLDER = "WhatsApp Voice Notes";
     private static final String AUTHORITY = "com.android.externalstorage.documents";
 
-    /** Finestra di scelta, già aperta sulla cartella giusta. */
+    /** Folder picker, already open on the right folder. */
     static Intent picker() {
         return new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).putExtra(DocumentsContract.EXTRA_INITIAL_URI,
                 DocumentsContract.buildDocumentUri(AUTHORITY, "primary:Android/media/com.whatsapp/WhatsApp/Media/" + FOLDER));
     }
 
-    /** Accetta solo la cartella dei vocali, per non chiedere più accesso del necessario. */
+    /** Accepts only the voice message folder, to avoid asking for more access than needed. */
     static boolean accept(Context c, Uri tree) {
         if (!DocumentsContract.getTreeDocumentId(tree).endsWith("/" + FOLDER)) return false;
         c.getContentResolver().takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION);
@@ -53,14 +53,14 @@ final class Notes {
         return out;
     }
 
-    /** Il file del vocale, oppure null se non è un vocale o non è identificabile con certezza. */
+    /** The voice message file, or null if it is not one or cannot be identified with certainty. */
     static Uri find(Context c, Messages.Msg m) {
         int seconds = m.pkg.startsWith("com.whatsapp") ? Match.seconds(m.text) : Match.NOT_VOICE;
         if (seconds == Match.NOT_VOICE) return null;
         Uri tree = tree(c);
         if (tree == null) return null;
         try {
-            /* Una sottocartella per settimana: bastano le ultime due. */
+            /* One subfolder per week: the last two are enough. */
             List<Entry> weeks = list(c, tree, DocumentsContract.getTreeDocumentId(tree));
             weeks.removeIf(e -> !e.folder || !e.name.matches("\\d{6}"));
             weeks.sort((a, b) -> b.name.compareTo(a.name));
@@ -77,10 +77,10 @@ final class Notes {
                 }
             }
             int i = Match.only(seconds, lengths);
-            Trace.add("vocale da " + seconds + " s, file vicini: " + files.size() + (i < 0 ? ", non identificato" : ", trovato"));
+            Trace.add("voice message of " + seconds + " s, nearby files: " + files.size() + (i < 0 ? ", not identified" : ", found"));
             return i < 0 ? null : files.get(i);
         } catch (Exception e) {
-            Trace.add("ricerca vocale fallita: " + e.getClass().getSimpleName());
+            Trace.add("voice message search failed: " + e.getClass().getSimpleName());
             return null;
         }
     }
