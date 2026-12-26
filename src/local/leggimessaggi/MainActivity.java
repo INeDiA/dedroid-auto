@@ -57,15 +57,6 @@ public class MainActivity extends Activity {
             Messages.changed();
         });
 
-        RadioGroup count = findViewById(R.id.count);
-        int n = Prefs.count(this);
-        count.check(n == 1 ? R.id.count1 : n == 3 ? R.id.count3 : n == Prefs.UNHEARD ? R.id.countNew : R.id.count5);
-        count.setOnCheckedChangeListener((g, id) -> {
-            Prefs.get(this).edit().putInt("quanti",
-                    id == R.id.count1 ? 1 : id == R.id.count3 ? 3 : id == R.id.countNew ? Prefs.UNHEARD : 5).apply();
-            summaries();
-        });
-
         section(R.id.voiceHeader, R.id.voiceBody, R.id.voiceArrow);
         section(R.id.readingHeader, R.id.readingBody, R.id.readingArrow);
         section(R.id.appsHeader, R.id.appsBody, R.id.appsArrow);
@@ -79,8 +70,6 @@ public class MainActivity extends Activity {
             }
         });
         section(R.id.localeHeader, R.id.localeBody, R.id.localeArrow);
-        ((TextView) findViewById(R.id.count3)).setText(getString(R.string.last_n, 3));
-        ((TextView) findViewById(R.id.count5)).setText(getString(R.string.last_n, 5));
 
         LocaleManager locales = getSystemService(LocaleManager.class);
         RadioGroup locale = findViewById(R.id.localeBody);
@@ -111,14 +100,11 @@ public class MainActivity extends Activity {
 
     private void summaries() {
         String language = Prefs.language(this);
-        int count = Prefs.count(this);
         ((TextView) findViewById(R.id.voiceSummary)).setText(speedText(Prefs.speed(this)) + " · "
                 + getString(language.equals("en") ? R.string.sum_english
                 : language.equals("auto") ? R.string.sum_automatic : R.string.sum_italian));
         ((TextView) findViewById(R.id.readingSummary)).setText(
-                (count == 1 ? getString(R.string.only_last) : count == Prefs.UNHEARD ? getString(R.string.only_unheard)
-                : getString(R.string.last_n, count))
-                + " · " + getString(Prefs.details(this) ? R.string.with_author : R.string.text_only));
+                getString(Prefs.details(this) ? R.string.with_author : R.string.text_only));
         List<String> on = new ArrayList<>();
         for (String pkg : Apps.seen(this)) if (Apps.enabled(this, pkg)) on.add(Apps.name(this, pkg));
         Collections.sort(on, String.CASE_INSENSITIVE_ORDER);

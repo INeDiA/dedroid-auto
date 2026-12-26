@@ -31,10 +31,6 @@
   <string name="sum_automatic">lingua automatica</string>
   <string name="test_voice">Prova la voce</string>
   <string name="reading">Lettura</string>
-  <string name="how_many">Quanti messaggi per conversazione</string>
-  <string name="only_last">Solo l’ultimo</string>
-  <string name="last_n">Ultimi %1$d</string>
-  <string name="only_unheard">Solo quelli non ascoltati</string>
   <string name="with_author">con autore</string>
   <string name="text_only">solo testo</string>
   <string name="details">Leggi anche app, autore e gruppo</string>
