@@ -10,17 +10,17 @@ import java.io.File;
 import java.util.List;
 import java.util.Locale;
 
-/** Sintetizza il testo su file e lo riproduce come audio multimediale. */
+/** Synthesizes the text to a file and plays it as media audio. */
 final class Speaker {
     interface Listener {
         void onStart();
         void onEnd();
-        /** Fine della lettura; true se ne è già partita un'altra, così la musica non riprende nel mezzo. */
+        /** Reading finished; true if another one has already started, so music does not resume in between. */
         default boolean onFinished() { return false; }
         default void onVoiceChecked() {}
     }
 
-    /** MISSING: nessun lettore vocale funzionante; NO_LANGUAGE: c'è ma non parla la lingua scelta. */
+    /** MISSING: no working speech engine; NO_LANGUAGE: there is one, but it does not speak the chosen language. */
     enum Voice { OK, MISSING, NO_LANGUAGE }
     static final String TAG = "LeggiMessaggi";
 
@@ -36,7 +36,7 @@ final class Speaker {
     private MediaPlayer player;
     private boolean ready;
     private boolean missing;
-    /** Testi da sintetizzare e audio (Uri) da riprodurre, in ordine. */
+    /** Texts to synthesize and audio (Uri) to play, in order. */
     private List<Object> parts;
     private int at;
     private boolean english;
@@ -50,7 +50,7 @@ final class Speaker {
         audio = c.getSystemService(AudioManager.class);
         focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
                 .setAudioAttributes(attrs)
-                .setOnAudioFocusChangeListener(change -> { Trace.add("focus cambiato: " + change); if (change < 0) stop(); }).build();
+                .setOnAudioFocusChangeListener(change -> { Trace.add("focus changed: " + change); if (change < 0) stop(); }).build();
         create();
     }
 
@@ -59,7 +59,7 @@ final class Speaker {
         engine = Prefs.engine(context);
         missing = false;
         int g = ++generation;
-        /* Rimandato: senza lettori Android risponde già dentro il costruttore, prima che tts esista. */
+        /* Deferred: with no engines Android answers inside the constructor, before tts exists. */
         TextToSpeech.OnInitListener done = status -> context.getMainExecutor().execute(() -> {
             if (g == generation) init(status);
         });
@@ -68,7 +68,7 @@ final class Speaker {
             @Override public void onStart(String id) {}
             @Override public void onDone(String id) { context.getMainExecutor().execute(() -> play(id)); }
             @Override public void onError(String id) {
-                Trace.add("errore di sintesi");
+                Trace.add("synthesis error");
                 context.getMainExecutor().execute(Speaker.this::stop);
             }
         });
@@ -76,8 +76,8 @@ final class Speaker {
 
     private void init(int status) {
         if (status != TextToSpeech.SUCCESS) {
-            Trace.add("TTS non disponibile: " + status);
-            /* Il predefinito non va, ma un lettore è installato: si usa quello senza chiedere. */
+            Trace.add("TTS not available: " + status);
+            /* The default does not work but an engine is installed: use that one without asking. */
             if (engine.isEmpty() && !tts.getEngines().isEmpty()) {
                 Prefs.get(context).edit().putString("lettore", tts.getEngines().get(0).name).apply();
                 tts.shutdown();
@@ -90,7 +90,7 @@ final class Speaker {
             listener.onEnd();
             return;
         }
-        Trace.add("TTS pronto");
+        Trace.add("TTS ready");
         ready = true;
         listener.onVoiceChecked();
         if (parts != null) step();
@@ -119,7 +119,7 @@ final class Speaker {
         release();
         if (parts.get(at) instanceof Uri) { start((Uri) parts.get(at)); return; }
         if (!engine.equals(Prefs.engine(context))) {
-            /* Lettore cambiato nelle opzioni: si riparte, il testo resta in attesa. */
+            /* Engine changed in the options: start again, the text stays pending. */
             tts.shutdown();
             create();
             return;
@@ -136,7 +136,7 @@ final class Speaker {
         if (parts != null && id.equals(String.valueOf(request))) start(null);
     }
 
-    /** Riproduce il testo appena sintetizzato, oppure l'audio indicato. */
+    /** Plays the text just synthesized, or the given audio. */
     private void start(Uri audioFile) {
         try {
             Trace.add("audio focus: " + audio.requestAudioFocus(focus));
@@ -147,17 +147,17 @@ final class Speaker {
             player.setOnCompletionListener(p -> advance());
             player.prepare();
             player.start();
-            Trace.add((audioFile == null ? "lettura avviata, ms: " : "vocale avviato, ms: ") + player.getDuration());
+            Trace.add((audioFile == null ? "reading started, ms: " : "voice message started, ms: ") + player.getDuration());
             listener.onStart();
         } catch (Exception e) {
-            Trace.add("riproduzione fallita: " + e.getClass().getSimpleName());
+            Trace.add("playback failed: " + e.getClass().getSimpleName());
             stop();
         }
     }
 
     private void advance() {
         if (++at < parts.size()) { step(); return; }
-        Trace.add("lettura finita");
+        Trace.add("reading finished");
         if (!listener.onFinished()) stop();
     }
 

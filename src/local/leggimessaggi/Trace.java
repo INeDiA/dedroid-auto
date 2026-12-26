@@ -7,7 +7,7 @@ import java.io.FileWriter;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-/** Registro degli eventi per capire cosa succede in auto. Mai testi né mittenti. */
+/** Event log to understand what happens in the car. Never texts or senders. */
 final class Trace {
     private static File file;
 
@@ -21,7 +21,7 @@ final class Trace {
             add("CRASH " + Log.getStackTraceString(e));
             if (previous != null) previous.uncaughtException(t, e);
         });
-        add("processo avviato, versione 0.20");
+        add("process started, version 0.20");
     }
 
     static synchronized void add(String event) {
@@ -30,7 +30,7 @@ final class Trace {
         try (FileWriter w = new FileWriter(file, file.length() < 200_000)) {
             w.write(new SimpleDateFormat("dd/MM HH:mm:ss.SSS ", Locale.ITALY).format(new Date()) + event + "\n");
         } catch (Exception e) {
-            Log.w(Speaker.TAG, "registro non scrivibile", e);
+            Log.w(Speaker.TAG, "log not writable", e);
         }
     }
 }

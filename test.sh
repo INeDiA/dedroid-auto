@@ -1,5 +1,5 @@
 #!/bin/sh
-# Prove della logica pura: basta un JDK, senza SDK Android.
+# Tests of the plain logic: a JDK is enough, no Android SDK needed.
 set -e
 cd "$(dirname "$0")"
 rm -rf out/test && mkdir -p out/test

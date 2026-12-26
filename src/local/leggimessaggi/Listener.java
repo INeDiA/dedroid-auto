@@ -8,11 +8,11 @@ import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 import android.util.Log;
 
-/** Legge solo le conversazioni delle app di messaggistica; le altre vengono ignorate subito. */
+/** Reads only conversations from messaging apps; other notifications are ignored at once. */
 public class Listener extends NotificationListenerService {
     private static Listener live;
 
-    /** Riprende le notifiche ancora presenti, per una app appena scelta. */
+    /** Picks up the notifications still showing, for an app that has just been chosen. */
     static void reload() { if (live != null) live.takeActive(); }
 
     @Override public void onListenerDisconnected() { live = null; }
@@ -21,7 +21,7 @@ public class Listener extends NotificationListenerService {
         Trace.init(this);
         live = this;
         takeActive();
-        Trace.add("accesso notifiche attivo, messaggi: " + Messages.all().size());
+        Trace.add("notification access on, messages: " + Messages.all().size());
     }
 
     private void takeActive() {
@@ -37,7 +37,7 @@ public class Listener extends NotificationListenerService {
         Notification n = s.getNotification();
         if ((n.flags & (Notification.FLAG_GROUP_SUMMARY | Notification.FLAG_ONGOING_EVENT)) != 0) return;
         Bundle e = n.extras;
-        /* Solo le conversazioni, il formato usato dalle app di messaggistica. */
+        /* Only conversations, the format used by messaging apps. */
         Parcelable[] messages = e.getParcelableArray(Notification.EXTRA_MESSAGES);
         if (messages == null) return;
         Apps.remember(this, pkg);
@@ -53,7 +53,7 @@ public class Listener extends NotificationListenerService {
                 Person person = m.getParcelable("sender_person", Person.class);
                 String from = person != null ? str(person.getName()) : str(m.getCharSequence("sender"));
                 String text = str(m.getCharSequence("text"));
-                /* Senza mittente è un messaggio scritto da me. */
+                /* Without a sender, it is a message written by the user. */
                 if (from.isEmpty() || text.isEmpty()) continue;
                 if (m.getLong("time") <= Prefs.clearedAt(this)) continue;
                 last = new Messages.Msg(pkg, app, from, group, text, m.getLong("time"));
@@ -61,7 +61,7 @@ public class Listener extends NotificationListenerService {
                 Messages.add(last);
             }
             if (last != null) Photos.remember(this, last, n, sender);
-        Trace.add("notifica " + app + ", messaggi in elenco: " + Messages.all().size());
+        Trace.add("notification " + app + ", messages in list: " + Messages.all().size());
     }
 
     private static String str(CharSequence c) { return c == null ? "" : c.toString(); }

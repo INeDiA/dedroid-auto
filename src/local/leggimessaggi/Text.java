@@ -3,7 +3,7 @@ package local.leggimessaggi;
 import java.util.*;
 import java.util.regex.Pattern;
 
-/** Pulizia del testo e riconoscimento della lingua (solo Java, senza Android). */
+/** Text cleanup and language detection (plain Java, no Android). */
 final class Text {
     private static final Pattern LINK = Pattern.compile("(?i)\\b(?:https?://|www\\.)\\S+");
     private static final Pattern EMOJI = Pattern.compile(
@@ -22,7 +22,7 @@ final class Text {
 
     private static Set<String> words(String s) { return new HashSet<>(Arrays.asList(s.split(" "))); }
 
-    /** Inglese solo se le parole inglesi comuni superano quelle italiane. */
+    /** English only if common English words outnumber Italian ones. */
     static boolean english(String s) {
         int en = 0, it = 0;
         for (String w : s.toLowerCase(Locale.ROOT).split("[^\\p{L}]+")) {

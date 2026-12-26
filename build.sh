@@ -1,12 +1,12 @@
 #!/bin/sh
 set -e
 cd "$(dirname "$0")"
-# SDK e KS si possono impostare da fuori (lo fa GitHub Actions).
+# SDK and KS can be set from outside (GitHub Actions does).
 SDK=${SDK:-$HOME/Android/Sdk}
 BT=$SDK/build-tools/36.1.0
 JAR=$SDK/platforms/android-36/android.jar
-# Una chiave indicata da fuori deve esistere: crearne una nuova impedirebbe di aggiornare l'app installata.
-[ -z "$KS" ] || [ -s "$KS" ] || { echo "Chiave di firma non trovata: $KS" >&2; exit 1; }
+# A key set from outside must exist: creating a new one would make it impossible to update the installed app.
+[ -z "$KS" ] || [ -s "$KS" ] || { echo "Signing key not found: $KS" >&2; exit 1; }
 KS=${KS:-$HOME/.android/debug.keystore}
 rm -rf out && mkdir -p out/gen out/classes "$HOME/.android"
 [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname CN=Debug

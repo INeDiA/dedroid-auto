@@ -10,12 +10,12 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
 import java.util.*;
 
-/** Foto delle conversazioni, prese dalle notifiche e tenute solo in memoria. */
+/** Conversation photos, taken from notifications and kept only in memory. */
 final class Photos {
     private static final int SIZE = 256;
     private static final Map<String, Bitmap> photos = new HashMap<>();
 
-    /** Ricorda la foto della conversazione: quella della notifica oppure, fuori dai gruppi, quella del mittente. */
+    /** Remembers the conversation photo: the one in the notification or, outside groups, the sender's. */
     static synchronized void remember(Context c, Messages.Msg m, Notification n, Person sender) {
         Bitmap photo = load(c, n.getLargeIcon());
         if (photo == null && m.group.isEmpty() && sender != null) photo = load(c, sender.getIcon());
@@ -23,7 +23,7 @@ final class Photos {
         prune();
     }
 
-    /** La foto della conversazione oppure, se manca, l'icona dell'app; null se manca anche quella. */
+    /** The conversation photo or, if missing, the app icon; null if that is missing too. */
     static synchronized Bitmap of(Context c, Messages.Msg m) {
         Bitmap photo = photos.get(m.conversation());
         if (photo != null) return photo;
@@ -34,7 +34,7 @@ final class Photos {
         }
     }
 
-    /** Dimentica le foto delle conversazioni che non sono più in elenco. */
+    /** Forgets the photos of conversations that are no longer in the list. */
     static synchronized void prune() { photos.keySet().retainAll(Messages.conversations().keySet()); }
 
     static Bitmap draw(Drawable d, int size) {
@@ -50,7 +50,7 @@ final class Photos {
             Drawable d = icon.loadDrawable(c);
             return d == null ? null : draw(d, SIZE);
         } catch (RuntimeException e) {
-            Trace.add("foto non leggibile: " + e.getClass().getSimpleName());
+            Trace.add("photo not readable: " + e.getClass().getSimpleName());
             return null;
         }
     }

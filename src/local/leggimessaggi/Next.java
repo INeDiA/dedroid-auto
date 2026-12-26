@@ -2,9 +2,9 @@ package local.leggimessaggi;
 
 import java.util.*;
 
-/** Sceglie la conversazione successiva (Java puro, provabile fuori dal telefono). */
+/** Chooses the next conversation (plain Java, testable off the phone). */
 final class Next {
-    /** La prima da ascoltare dopo quella corrente, ricominciando dall'alto; null se non ce ne sono. */
+    /** The first one to hear after the current one, wrapping to the top; null if there are none. */
     static String after(List<String> order, Set<String> unheard, String current, Set<String> skip) {
         int start = order.indexOf(current) + 1;
         for (int i = 0; i < order.size(); i++) {

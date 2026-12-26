@@ -6,7 +6,7 @@ import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import java.util.*;
 
-/** App scelte per la lettura. */
+/** Apps chosen for reading. */
 final class Apps {
     static final String SMS = "foundation.e.message";
 
@@ -14,10 +14,10 @@ final class Apps {
         return c.getSharedPreferences("app", Context.MODE_PRIVATE);
     }
 
-    /** App che hanno inviato almeno una conversazione. */
+    /** Apps that have sent at least one conversation. */
     static Set<String> seen(Context c) { return new HashSet<>(prefs(c).getStringSet("viste", new HashSet<>())); }
 
-    /** Una app nuova resta spenta finché non viene scelta. */
+    /** A new app stays off until it is chosen. */
     static boolean enabled(Context c, String pkg) { return chosen(c).contains(pkg); }
 
     static Set<String> chosen(Context c) { return new HashSet<>(prefs(c).getStringSet("scelte", new HashSet<>())); }
@@ -37,7 +37,7 @@ final class Apps {
     private static final int ICON = 96;
     private static final Map<String, Bitmap> icons = new HashMap<>();
 
-    /** Icona dell'app come immagine, piccola perché viene inviata all'auto; null se manca. */
+    /** The app icon as an image, small because it is sent to the car; null if missing. */
     static synchronized Bitmap icon(Context c, String pkg) {
         Bitmap icon = icons.get(pkg);
         if (icon != null) return icon;
