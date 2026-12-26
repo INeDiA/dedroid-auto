@@ -22,9 +22,38 @@ final class Apps {
 
     static Set<String> chosen(Context c) { return new HashSet<>(prefs(c).getStringSet("scelte", new HashSet<>())); }
 
-    static void remember(Context c, String pkg) {
-        Set<String> set = seen(c);
+    /** Apps in another profile, such as a work profile: from here they always look uninstalled. */
+    private static Set<String> elsewhere(Context c) {
+        return new HashSet<>(prefs(c).getStringSet("altroProfilo", new HashSet<>()));
+    }
+
+    static void remember(Context c, String pkg, boolean otherProfile) {
+        Set<String> set = seen(c), others = elsewhere(c);
         if (set.add(pkg)) prefs(c).edit().putStringSet("viste", set).apply();
+        if (otherProfile && others.add(pkg)) prefs(c).edit().putStringSet("altroProfilo", others).apply();
+    }
+
+    /** Drops the apps that have been uninstalled, with their messages. */
+    static void forgetUninstalled(Context c) {
+        Set<String> seen = seen(c), chosen = chosen(c), gone = seen(c);
+        gone.removeAll(elsewhere(c));
+        gone.removeIf(pkg -> installed(c, pkg));
+        if (gone.isEmpty()) return;
+        seen.removeAll(gone);
+        chosen.removeAll(gone);
+        prefs(c).edit().putStringSet("viste", seen).putStringSet("scelte", chosen).apply();
+        gone.forEach(Messages::remove);
+        Photos.prune();
+        Trace.add("uninstalled apps removed: " + gone.size());
+    }
+
+    private static boolean installed(Context c, String pkg) {
+        try {
+            c.getPackageManager().getApplicationInfo(pkg, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
     }
 
     static void choose(Context c, String pkg, boolean on) {

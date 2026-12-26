@@ -154,6 +154,7 @@ public class MainActivity extends Activity {
     /** Checks the status and the apps again every time the screen comes back. */
     @Override protected void onResume() {
         super.onResume();
+        Apps.forgetUninstalled(this);
         /* Recreated every time, so it notices a speech engine that has just been installed. */
         engines();
         newSpeaker();
