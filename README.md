@@ -11,7 +11,7 @@ It is made for **degoogled Android phones**, such as those running /e/OS with mi
 Free, open source, no ads, no internet access. The app is in English and Italian.
 
 <p align="center">
-  <img src="docs/screenshots/car-list.png" width="49%" alt="In the car: Read all new messages, then the chats with Emma, already heard, and Noah, with one new message">
+  <img src="docs/screenshots/car-list.png" width="49%" alt="In the car: Read all new messages, then four chats with new messages from WhatsApp, Telegram and SMS, each with the icon of its app">
   <img src="docs/screenshots/car-reading.png" width="49%" alt="In the car: the chat with Emma being read, with previous, pause and next buttons">
 </p>
 
@@ -123,4 +123,4 @@ Publishing a release with a tag starting with `v` or `build-` makes GitHub build
 
 [GNU General Public License v3.0 or later](LICENSE). You may use, study, change and share the app; if you distribute a modified version, you must share its source code under the same license.
 
-DeDroid Auto is an independent project, not affiliated with Google, Meta or the e Foundation. Android Auto and WhatsApp are trademarks of their owners.
+DeDroid Auto is an independent project, not affiliated with Google, Meta, Telegram or the e Foundation. Android Auto, WhatsApp, Telegram and other names and logos shown in the screenshots belong to their owners and are not covered by this license.
