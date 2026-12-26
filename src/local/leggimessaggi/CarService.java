@@ -40,7 +40,13 @@ public class CarService extends MediaBrowserService {
         Trace.add("servizio creato");
         session = new MediaSession(this, Speaker.TAG);
         session.setCallback(new MediaSession.Callback() {
-            @Override public void onPlay() { Trace.add("comando play"); all = false; read(current); }
+            @Override public void onPlay() {
+                /* Al collegamento Android Auto può riprendere da solo l'ultima app: senza una scelta non si legge. */
+                Trace.add(current == null ? "comando play ignorato, nessuna scelta" : "comando play");
+                if (current == null) { state(PlaybackState.STATE_PAUSED); return; }
+                all = false;
+                read(current);
+            }
             @Override public void onPlayFromMediaId(String id, Bundle extras) {
                 Trace.add("scelta voce");
                 if (id.equals("tutti")) readAll();
