@@ -43,12 +43,11 @@
     <item name="android:background">?android:attr/selectableItemBackground</item>
   </style>
   <style name="Arrow">
-    <item name="android:layout_width">wrap_content</item>
-    <item name="android:layout_height">wrap_content</item>
-    <item name="android:paddingStart">12dp</item>
-    <item name="android:textSize">20sp</item>
-    <item name="android:textColor">@color/muted</item>
-    <item name="android:text">▾</item>
+    <item name="android:layout_width">32dp</item>
+    <item name="android:layout_height">32dp</item>
+    <item name="android:layout_marginStart">12dp</item>
+    <item name="android:src">@drawable/arrow</item>
+    <item name="android:importantForAccessibility">no</item>
   </style>
   <style name="Button">
     <item name="android:layout_width">match_parent</item>
