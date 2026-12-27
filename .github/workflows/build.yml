@@ -28,6 +28,7 @@ jobs:
           trap 'rm -f "$KS"' EXIT
           (umask 077; printf %s "$SIGNING_KEY" | base64 -d > "$KS")
           unset SIGNING_KEY
+          export JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH"
           SDK="$ANDROID_HOME" sh build.sh
           "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --print-certs out/leggimessaggi.apk
       - name: Attach the APK to the release
