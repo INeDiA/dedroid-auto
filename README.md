@@ -113,7 +113,7 @@ Still stuck? [Open an issue](https://github.com/INeDiA/dedroid-auto/issues) with
 
 ## Build it yourself
 
-You need a JDK (17 or later) and the Android SDK in `~/Android/Sdk`, with build-tools 36.1.0 and platform android-36. There are no external libraries.
+You need JDK 21 and the Android SDK in `~/Android/Sdk`, with build-tools 36.1.0 and platform android-36. There are no external libraries.
 
 ```sh
 sh build.sh   # creates out/leggimessaggi.apk
@@ -121,6 +121,12 @@ sh test.sh    # tests the logic that does not depend on Android; needs only the 
 ```
 
 Without a signing key, `build.sh` creates a test key for you. An APK signed with your own key cannot update the one from the releases page: uninstall that one first.
+
+Builds are reproducible from the first release after v0.20: the same source, JDK 21 and SDK versions give the same APK, apart from the signature. To check a release, build its tag and compare it with [apksigcopier](https://github.com/obfusk/apksigcopier):
+
+```sh
+apksigcopier compare --unsigned downloaded.apk out/aligned.apk
+```
 
 Publishing a release with a tag starting with `v` or `build-` makes GitHub build, sign and attach the APK. The key is in the repository secret `SIGNING_KEY` and is never in the code.
 
